@@ -14,7 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 
 def wczytaj_dane(sciezka):
-    return pd.read_csv(C:\Users\student\Desktop\lab-ai-szablon\lab-ai-Szulc_Kornilov\data\hr_signal.csv)
+    return pd.read_csv(sciezka)
     """Wczytuje dane z pliku CSV i zwraca ramke danych (pandas.DataFrame).
 
     Plik ma dwie kolumny: 'czas (s)' oraz 'HR (bpm)'.
