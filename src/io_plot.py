@@ -14,20 +14,15 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 
 def wczytaj_dane(sciezka):
-    return pd.read_csv(sciezka)
-    """Wczytuje dane z pliku CSV i zwraca ramke danych (pandas.DataFrame).
+    df = pd.read_csv(sciezka)
 
-    Plik ma dwie kolumny: 'czas (s)' oraz 'HR (bpm)'.
+    df = df.dropna(subset=["HR (bpm)", "czas (s)"])
 
-    Args:
-        sciezka (str): sciezka do pliku CSV.
+    df = df[df["HR (bpm)"].between(30, 220)]
 
-    Returns:
-        pandas.DataFrame: wczytane dane.
-    """
-    # TODO: zastap ponizsze faktycznym wczytaniem pliku CSV
-    print("   [!] wczytaj_dane() zwraca dane przykladowe - do zaimplementowania")
-    return pd.DataFrame({"czas (s)": [0, 1, 2], "HR (bpm)": [72, 74, 73]})
+    df = df.drop_duplicates(subset="czas (s)", keep="first")
+
+    return df.reset_index(drop=True)
 
 
 def rysuj_wykres(df, plik_wyjsciowy):
