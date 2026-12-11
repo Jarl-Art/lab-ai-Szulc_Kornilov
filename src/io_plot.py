@@ -14,6 +14,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 
 
 def wczytaj_dane(sciezka):
+    return pd.read_csv(C:\Users\student\Desktop\lab-ai-szablon\lab-ai-Szulc_Kornilov\data\hr_signal.csv)
     """Wczytuje dane z pliku CSV i zwraca ramke danych (pandas.DataFrame).
 
     Plik ma dwie kolumny: 'czas (s)' oraz 'HR (bpm)'.
@@ -30,6 +31,14 @@ def wczytaj_dane(sciezka):
 
 
 def rysuj_wykres(df, plik_wyjsciowy):
+    plt.figure(figsize=(10,5))
+    plt.scatter(df["czas (s)"], df["HR (bpm)"], s=15)
+    plt.xlabel("Czas (s)")
+    plt.ylabel("Tętno (bmp)")
+    plt.title("Tętno w funkcji czasu")
+    plt.grid(True)
+    plt.savefig(plik_wyjsciowy)
+    plt.close()
     """Rysuje przebieg HR w czasie i zapisuje wykres do pliku PNG.
 
     Wykres powinien miec opisane osie oraz tytul.
